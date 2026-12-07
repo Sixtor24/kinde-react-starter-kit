@@ -65,7 +65,7 @@ export default function LoggedIn() {
           </p>
 
           <small className="text-subtle">
-            © 2023 KindeAuth, Inc. All rights reserved
+            © 2026 KindeAuth, Inc. All rights reserved
           </small>
         </div>
       </footer>
