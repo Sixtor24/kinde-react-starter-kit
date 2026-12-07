@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { useKindeAuth } from "@kinde-oss/kinde-auth-react";
 import { LogoutLink, PortalLink } from "@kinde-oss/kinde-auth-react/components";
 import Organizations from "./Organizations";
 
 export default function LoggedIn() {
   const { user } = useKindeAuth();
+  // Fall back to the user's initials when there is no picture or it fails to load.
+  const [pictureFailed, setPictureFailed] = useState(false);
 
   return (
     <>
@@ -11,16 +14,17 @@ export default function LoggedIn() {
         <nav className="nav container">
           <h1 className="text-display-3">KindeAuth</h1>
           <div className="profile-blob">
-            {user?.picture !== "" ? (
+            {user?.picture && !pictureFailed ? (
               <img
                 className="avatar"
-                src={user?.picture}
-                alt="user profile avatar"
+                src={user.picture}
+                alt=""
+                onError={() => setPictureFailed(true)}
               />
             ) : (
-              <div className="avatar">
+              <div className="avatar text-heading-2" aria-hidden="true">
                 {user?.givenName?.[0]}
-                {user?.familyName?.[1]}
+                {user?.familyName?.[0]}
               </div>
             )}
             <div>
