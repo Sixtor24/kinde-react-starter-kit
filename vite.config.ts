@@ -6,5 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
+    // Forward API calls to the Express backend (see server/index.js)
+    proxy: { "/api": "http://localhost:3001" },
   },
 });

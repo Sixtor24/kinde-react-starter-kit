@@ -1,5 +1,6 @@
 import { useKindeAuth } from "@kinde-oss/kinde-auth-react";
 import { LogoutLink, PortalLink } from "@kinde-oss/kinde-auth-react/components";
+import Organizations from "./Organizations";
 
 export default function LoggedIn() {
   const { user } = useKindeAuth();
@@ -49,9 +50,7 @@ export default function LoggedIn() {
               Build the important stuff.
             </p>
           </div>
-          <section className="next-steps-section">
-            <h2 className="text-heading-1">Next steps for you</h2>
-          </section>
+          <Organizations />
         </div>
       </main>
 

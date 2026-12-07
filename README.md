@@ -41,3 +41,36 @@ Click on `Sign up` and register your first user for your business!
 ## View users in Kinde
 
 If you navigate to the "Users" page within Kinde you will see your newly registered user there. 🚀
+
+## Backend: list organizations with the Kinde Management API
+
+This kit includes a small Express backend (`server/index.js`) with one endpoint, `GET /api/organizations`. It:
+
+1. Verifies the signed-in user's Kinde access token (signature, issuer and expiry) using your Kinde JWKS.
+2. Requests a machine-to-machine (M2M) token with the client credentials flow.
+3. Calls `GET /api/v1/organizations` on the Kinde Management API and returns the result.
+
+The M2M client secret stays on the server. The React app only sends the user's access token.
+
+### Set up the M2M application
+
+1. In Kinde, select `Add application`, give it a name and choose `Machine to machine (M2M)`.
+2. Open the application's `APIs` page, select the three dots next to `Kinde Management API` and choose `Authorize application`.
+3. Select the three dots again, choose `Manage scopes` and enable `read:organizations`.
+4. Copy the application's `Client ID` and `Client secret` into `.env`:
+
+```
+KINDE_M2M_CLIENT_ID=<your_m2m_client_id>
+KINDE_M2M_CLIENT_SECRET=<your_m2m_client_secret>
+```
+
+### Run it
+
+The backend needs Node.js 20.6 or later. Use two terminals:
+
+```
+npm run server
+npm start
+```
+
+Sign in at `http://localhost:3000` and select `Load organizations`. The React app calls the backend through the Vite proxy (`/api` to `http://localhost:3001`).
