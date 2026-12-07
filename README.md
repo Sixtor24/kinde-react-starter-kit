@@ -6,7 +6,7 @@ To get started set up an account on [Kinde](https://app.kinde.com/register).
 
 ## Setup your local environment
 
-Clone this repo and install dependencies by running `npm i`
+Clone this repo and install dependencies by running `pnpm install`
 
 Make a copy of `.env_sample` and name it simply `.env`. Set the following values from the Kinde `Settings -> Applications -> Frontend app` page.
 
@@ -34,7 +34,7 @@ You will also need to set the url they will be redirected to upon logout. Set th
 
 ## Start your app
 
-Run `npm start` in a terminal and navigate to `http://localhost:3000`.
+Run `pnpm start` in a terminal and navigate to `http://localhost:3000`.
 
 Click on `Sign up` and register your first user for your business!
 
@@ -69,8 +69,8 @@ KINDE_M2M_CLIENT_SECRET=<your_m2m_client_secret>
 The backend needs Node.js 20.6 or later. Use two terminals:
 
 ```
-npm run server
-npm start
+pnpm server
+pnpm start
 ```
 
 Sign in at `http://localhost:3000` and select `Load organizations`. The React app calls the backend through the Vite proxy (`/api` to `http://localhost:3001`).
